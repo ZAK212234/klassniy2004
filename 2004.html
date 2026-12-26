@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>klassniy2004 page</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #0000AA;
+    overflow: hidden;
+    animation: screenJitter 7s step-end infinite;
+  }
+
+  @keyframes screenJitter {
+    0%, 92%   { transform: translate(0, 0); }
+    92.01%    { transform: translate(-3px, 2px); }
+    92.02%    { transform: translate(4px, -2px); }
+    92.03%    { transform: translate(-2px, -3px); }
+    92.04%    { transform: translate(2px, 3px); }
+    92.05%    { transform: translate(0, 0); }
+    100%      { transform: translate(0, 0); }
+  }
+
+  .stripes {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+    pointer-events: none;
+    z-index: 2;
+    animation: stripesShift 0.9s step-end infinite;
+  }
+
+  @keyframes stripesShift {
+    0%, 88%   { transform: translateY(0); }
+    88.01%    { transform: translateY(4px); }
+    88.02%    { transform: translateY(-3px); }
+    88.03%    { transform: translateY(2px); }
+    88.04%    { transform: translateY(0); }
+    100%      { transform: translateY(0); }
+  }
+
+  .stripes-v {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.05) 0px,
+      rgba(0, 0, 0, 0.05) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .flicker {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.03);
+    animation: flicker 0.15s step-end infinite;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  @keyframes flicker {
+    0%   { opacity: 0.02; }
+    50%  { opacity: 0.06; }
+    100% { opacity: 0.02; }
+  }
+
+  .scanline {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 8vh;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  @keyframes scan {
+    0%   { top: -10vh; }
+    100% { top: 110vh; }
+  }
+
+  .glitch-bars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    background:
+      linear-gradient(to bottom,
+        transparent 12%, rgba(255,255,255,0.35) 12.5%, transparent 13%,
+        transparent 47%, rgba(255,255,255,0.25) 47.5%, transparent 48%,
+        transparent 71%, rgba(0,0,0,0.35) 71.5%, transparent 72%
+      );
+    animation: glitchBars 6s step-end infinite;
+  }
+
+  @keyframes glitchBars {
+    0%, 80%   { opacity: 0; transform: translateX(0); }
+    80.01%    { opacity: 1; transform: translateX(-6px); }
+    80.02%    { opacity: 1; transform: translateX(5px); }
+    80.03%    { opacity: 0; transform: translateX(0); }
+    100%      { opacity: 0; transform: translateX(0); }
+  }
+
+  .text {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 10;
+    color: #FFFFFF;
+    font-family: "Press Start 2P", "Minecraft", "Courier New", monospace;
+    font-size: clamp(12px, 2.2vw, 28px);
+    letter-spacing: 2px;
+    line-height: 1.8;
+    -webkit-font-smoothing: none;
+    image-rendering: pixelated;
+    animation: textGlitch 5s step-end infinite;
+  }
+
+  @keyframes textGlitch {
+    0%, 90%   { transform: translate(0, 0); opacity: 1; }
+    90.01%    { transform: translate(-2px, 1px); opacity: 0.85; }
+    90.02%    { transform: translate(3px, -1px); opacity: 1; }
+    90.03%    { transform: translate(-1px, 2px); opacity: 0.9; }
+    90.04%    { transform: translate(0, 0); opacity: 1; }
+    100%      { transform: translate(0, 0); opacity: 1; }
+  }
+
+  .keyWrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+
+  .keyWrap canvas {
+    display: block;
+    image-rendering: pixelated;
+    -webkit-font-smoothing: none;
+    width: clamp(110px, 16vw, 180px);
+    height: auto;
+    transform-origin: center center;
+    animation: keySpin 100s linear infinite;
+  }
+
+  @keyframes keySpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .clock {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    color: #FFFFFF;
+    font-family: "Press Start 2P", "Minecraft", "Courier New", monospace;
+    font-size: clamp(10px, 1.6vw, 20px);
+    letter-spacing: 2px;
+    line-height: 1.6;
+    -webkit-font-smoothing: none;
+    image-rendering: pixelated;
+    pointer-events: none;
+    animation: textGlitch 5s step-end infinite;
+  }
+
+  .btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    background: #0000AA;
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    font-family: "Press Start 2P", "Minecraft", "Courier New", monospace;
+    font-size: clamp(9px, 1.2vw, 14px);
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    cursor: pointer;
+    -webkit-font-smoothing: none;
+    image-rendering: pixelated;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .btn:hover {
+    background: #FFFFFF;
+    color: #0000AA;
+  }
+
+  .btn:active {
+    transform: translate(2px, 2px);
+  }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="stripes"></div>
+    <div class="stripes-v"></div>
+    <div class="flicker"></div>
+    <div class="scanline"></div>
+    <div class="glitch-bars"></div>
+
+    <button class="btn" id="ytBtn">нажмешь?</button>
+
+    <div class="text">klassniy2004 page</div>
+
+    <div class="keyWrap">
+      <canvas id="keyCanvas"></canvas>
+    </div>
+
+    <div class="clock" id="clock">--.--.---- --:--:--</div>
+  </div>
+
+  <script>
+    // Часы
+    function updateClock() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent =
+        dd + '.' + mm + '.' + yyyy + '  ' + hh + ':' + min + ':' + ss;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Кнопка
+    const ytBtn = document.getElementById('ytBtn');
+    const URL = 'https://www.youtube.com/@klassniy2004';
+    const DURATION = 10000;
+    const INTERVAL = 500;
+    let spamTimer = null, stopTimer = null, running = false;
+
+    function openYT() { window.open(URL, '_blank'); }
+    function startSpam() {
+      if (running) return;
+      running = true;
+      openYT();
+      spamTimer = setInterval(openYT, INTERVAL);
+      stopTimer = setTimeout(function () {
+        clearInterval(spamTimer);
+        spamTimer = null;
+        stopTimer = null;
+        running = false;
+      }, DURATION);
+    }
+    ytBtn.addEventListener('click', startSpam);
+
+    // ===== Ключ =====
+    const KEY_ART = [
+      "....DDDDDD..............",
+      "...DLLLLLLD.............",
+      "..DLYYYYYYLD............",
+      ".DLYYDDDDYYLD...........",
+      ".DYYD....DYYD...........",
+      "DYYD......DYYDDDDDDDDDDD",
+      "DYYD......DYYYYYYYYYYYDB",
+      "DYYD......DYYDDDDDDDDDDD",
+      "DYYD......DYYD.....DDD..",
+      ".DYYD....DYYD......DBD..",
+      "..DLYYYYYYLD.......DBD..",
+      "...DLLLLLLD........DYD..",
+      "....DDDDDD.........DYD..",
+      "...................DDD.."
+    ];
+
+    const COLORS = {
+      'D': '#5B3A1A',
+      'B': '#7A5320',
+      'Y': '#F2B705',
+      'L': '#FFE066'
+    };
+
+    const PIXEL = 4;
+    const canvas = document.getElementById('keyCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const ROWS = KEY_ART.length;
+    const COLS = Math.max(...KEY_ART.map(row => row.length));
+    canvas.width = COLS * PIXEL;
+    canvas.height = ROWS * PIXEL;
+
+    function drawKey() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const ch = KEY_ART[r][c] || '.';
+          if (ch === '.') continue;
+          ctx.fillStyle = COLORS[ch];
+          ctx.fillRect(c * PIXEL, r * PIXEL, PIXEL, PIXEL);
+        }
+      }
+    }
+
+    drawKey();
+  </script>
+</body>
+</html>
